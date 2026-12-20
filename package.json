@@ -1,0 +1,1 @@
+{"description":"Bíblia Sagrada — aplicativo Android (APK) para leitura offline, planos, devocional diário e áudio","devDependencies":{"@capacitor/android":"^8.0.0","@capacitor/cli":"^8.0.0","@capacitor/core":"^8.0.0"},"name":"biblia-sagrada-apk","private":true,"scripts":{"build:android":"cap sync android","sync":"cap sync android"},"version":"1.0.0"}

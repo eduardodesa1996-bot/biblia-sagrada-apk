@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a2b4a">
+<meta name="description" content="Bíblia Sagrada — leia a Bíblia em várias versões, com planos de leitura, devocional diário, áudio e modo offline.">
+<title>Bíblia Sagrada</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-icon" aria-hidden="true">✝</span>
+    <div>
+      <h1>Bíblia Sagrada</h1>
+      <p class="subtitle">A Palavra sempre com você</p>
+    </div>
+  </div>
+  <div id="offlineBadge" class="offline-badge hidden">📴 Offline</div>
+</header>
+
+<main id="main">
+  <!-- ABA LER -->
+  <section id="tab-ler" class="tab active">
+    <div class="controls">
+      <label class="field">
+        <span>Versão</span>
+        <select id="versionSelect" aria-label="Versão da Bíblia"></select>
+      </label>
+      <label class="field">
+        <span>Livro</span>
+        <select id="bookSelect" aria-label="Livro"></select>
+      </label>
+      <label class="field field-chapter">
+        <span>Capítulo</span>
+        <select id="chapterSelect" aria-label="Capítulo"></select>
+      </label>
+    </div>
+
+    <div class="chapter-nav">
+      <button id="prevChapter" class="btn btn-ghost" type="button">‹ Anterior</button>
+      <h2 id="chapterTitle">João 1</h2>
+      <button id="nextChapter" class="btn btn-ghost" type="button">Próximo ›</button>
+    </div>
+
+    <div class="reader-tools">
+      <button id="btnListen" class="btn btn-primary" type="button">▶ Ouvir capítulo</button>
+      <button id="btnStopListen" class="btn btn-ghost hidden" type="button">■ Parar</button>
+      <label class="speed">Velocidade
+        <select id="ttsRate" aria-label="Velocidade da leitura em voz alta">
+          <option value="0.8">0,8x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1,25x</option>
+          <option value="1.5">1,5x</option>
+        </select>
+      </label>
+      <button id="btnFontMinus" class="btn btn-ghost" type="button" aria-label="Diminuir fonte">A−</button>
+      <button id="btnFontPlus" class="btn btn-ghost" type="button" aria-label="Aumentar fonte">A+</button>
+      <button id="btnDownloadBook" class="btn btn-ghost" type="button">⬇ Baixar livro p/ offline</button>
+    </div>
+
+    <div id="chapterStatus" class="status" role="status"></div>
+    <article id="chapterText" class="chapter-text" aria-live="polite"></article>
+  </section>
+
+  <!-- ABA BUSCAR -->
+  <section id="tab-buscar" class="tab">
+    <h2 class="section-title">Buscar na Bíblia</h2>
+    <p class="hint">Busque por uma palavra ou trecho em toda a Bíblia, na versão selecionada.</p>
+    <form id="searchForm" class="search-row">
+      <input id="searchInput" type="search" placeholder="Ex.: amor, fé, Salmos 23…" autocomplete="off" aria-label="Buscar na Bíblia">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
+    <div id="searchStatus" class="status" role="status"></div>
+    <ul id="searchResults" class="results"></ul>
+  </section>
+
+  <!-- ABA PLANOS -->
+  <section id="tab-planos" class="tab">
+    <h2 class="section-title">Planos de leitura</h2>
+    <p class="hint">Escolha um plano, leia a porção do dia e marque como concluído. Seu progresso fica salvo no aparelho.</p>
+    <div id="plansList" class="plans"></div>
+    <div id="planDetail" class="plan-detail hidden"></div>
+  </section>
+
+  <!-- ABA DEVOCIONAL -->
+  <section id="tab-devocional" class="tab">
+    <h2 class="section-title">Devocional diário</h2>
+    <div class="card">
+      <p class="card-label" id="dailyDate"></p>
+      <h3>Versículo do dia</h3>
+      <blockquote id="dailyVerse" class="daily-verse">Carregando…</blockquote>
+      <p id="dailyRef" class="daily-ref"></p>
+      <h3>Reflexão</h3>
+      <p id="dailyReflection" class="reflection"></p>
+      <h3>Oração</h3>
+      <p id="dailyPrayer" class="reflection"></p>
+      <div class="daily-actions">
+        <button id="btnDailyListen" class="btn btn-primary" type="button">▶ Ouvir versículo</button>
+        <button id="btnDailyOpen" class="btn btn-ghost" type="button">Abrir na Bíblia</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Mensagem de motivação do dia</h3>
+      <p id="dailyMotivation" class="motivation"></p>
+    </div>
+  </section>
+
+  <!-- ABA SALVOS -->
+  <section id="tab-salvos" class="tab">
+    <h2 class="section-title">Meus salvos</h2>
+    <div class="saved-tabs">
+      <button class="chip active" data-saved="highlights" type="button">Destaques</button>
+      <button class="chip" data-saved="saved" type="button">Versículos salvos</button>
+      <button class="chip" data-saved="notes" type="button">Anotações</button>
+      <button class="chip" data-saved="offline" type="button">Livros offline</button>
+    </div>
+    <ul id="savedList" class="results"></ul>
+    <div class="card">
+      <h3>Modo offline</h3>
+      <p class="hint">Com o modo offline ativo, o app usa apenas os livros baixados. Baixe um livro na aba Ler, no botão “Baixar livro p/ offline”.</p>
+      <label class="switch-row">
+        <input type="checkbox" id="offlineToggle">
+        <span>Usar somente conteúdo offline</span>
+      </label>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <button class="nav-btn active" data-tab="ler" type="button">📖<span>Ler</span></button>
+  <button class="nav-btn" data-tab="buscar" type="button">🔍<span>Buscar</span></button>
+  <button class="nav-btn" data-tab="planos" type="button">🗓️<span>Planos</span></button>
+  <button class="nav-btn" data-tab="devocional" type="button">🙏<span>Devocional</span></button>
+  <button class="nav-btn" data-tab="salvos" type="button">🔖<span>Salvos</span></button>
+</nav>
+
+<!-- Folha de ações do versículo -->
+<div id="verseSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Ações do versículo">
+  <div class="sheet">
+    <p id="verseSheetRef" class="sheet-ref"></p>
+    <p id="verseSheetText" class="sheet-text"></p>
+    <div class="highlight-colors" role="group" aria-label="Cor do destaque">
+      <button class="hl hl-yellow" data-color="yellow" type="button" aria-label="Destacar de amarelo">Amarelo</button>
+      <button class="hl hl-green" data-color="green" type="button" aria-label="Destacar de verde">Verde</button>
+      <button class="hl hl-blue" data-color="blue" type="button" aria-label="Destacar de azul">Azul</button>
+      <button class="hl hl-pink" data-color="pink" type="button" aria-label="Destacar de rosa">Rosa</button>
+      <button class="hl hl-none" data-color="" type="button">Remover</button>
+    </div>
+    <div class="sheet-actions">
+      <button id="btnSaveVerse" class="btn btn-primary" type="button">Salvar versículo</button>
+      <button id="btnCopyVerse" class="btn btn-ghost" type="button">Copiar</button>
+      <button id="btnListenVerse" class="btn btn-ghost" type="button">▶ Ouvir</button>
+    </div>
+    <label class="field">Minha anotação
+      <textarea id="verseNote" rows="3" placeholder="Escreva o que Deus falou com você neste versículo…"></textarea>
+    </label>
+    <button id="btnSaveNote" class="btn btn-primary" type="button">Salvar anotação</button>
+    <button id="btnCloseSheet" class="btn btn-ghost" type="button">Fechar</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="books-fallback.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
